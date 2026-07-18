@@ -29,7 +29,7 @@ must be separate, later changes.
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Repository, governance, packaging, CI | Complete |
-| 1 | Artifact and config contracts | Pending |
+| 1 | Artifact and config contracts | Complete |
 | 2 | Market data | Pending |
 | 3 | Backtest | Pending |
 | 4 | Factors and Alpha Zoo | Pending |

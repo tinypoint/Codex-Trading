@@ -14,4 +14,6 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/src/agent/` | none | REPLACE | Codex E2E | Codex owns harness | MIT |
 | `agent/src/providers/` | none | DROP | n/a | Codex only | MIT |
 | `agent/src/channels/`, frontend | none | DROP | n/a | UI deferred | MIT |
-
+| `agent/src/core/runner.py::_ARTIFACTS_SPEC` | `src/codex_trading/artifacts/contracts.py` | COPY/ADAPT | `tests/contract/test_artifacts.py` | Extracted from agent runner; columns and paths unchanged | MIT |
+| `agent/backtest/validation.py::write_validation_json` | `src/codex_trading/artifacts/json_io.py` | COPY/ADAPT | `tests/contract/test_json.py` | Generalized name; strict JSON behavior preserved | MIT |
+| baseline `config.json` contract | `src/codex_trading/contracts/config.py` | CHARACTERIZE | `tests/contract/test_config.py` | Permissive Pydantic v2 model retains extra fields | MIT |
