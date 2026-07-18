@@ -31,7 +31,7 @@ must be separate, later changes.
 | 0 | Repository, governance, packaging, CI | Complete |
 | 1 | Artifact and config contracts | Complete |
 | 2 | Market data | In progress (core + local loader complete) |
-| 3 | Backtest | Pending |
+| 3 | Backtest | In progress (models + metrics complete) |
 | 4 | Factors and Alpha Zoo | Pending |
 | 5 | Journal and Shadow Account | Pending |
 | 6 | Read-only trading connectors | Pending |

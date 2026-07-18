@@ -21,3 +21,5 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/backtest/loaders/base.py` (protocol/validation boundary) | `src/codex_trading/market_data/loaders/base.py` | ADAPT | local loader tests | Cache/retry implementation remains a later slice | MIT |
 | `agent/backtest/loaders/registry.py` | `src/codex_trading/market_data/loaders/registry.py` | COPY/ADAPT | `tests/contract/test_loader_registry.py` | Registry currently imports only migrated loaders | MIT |
 | `agent/backtest/loaders/local_loader.py` | `src/codex_trading/market_data/loaders/local.py` | COPY/ADAPT | `tests/parity/test_local_loader.py` | Config home renamed to `.codex-trading`; algorithm preserved | MIT |
+| `agent/backtest/models.py` | `src/codex_trading/backtest/models.py` | COPY | metrics parity tests | Dataclass fields unchanged | MIT |
+| `agent/backtest/metrics.py` | `src/codex_trading/backtest/metrics.py` | COPY/ADAPT | `tests/parity/test_backtest_metrics.py` | Imports and typing modernized; formulas unchanged | MIT |
