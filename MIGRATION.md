@@ -30,7 +30,7 @@ must be separate, later changes.
 |---|---|---|
 | 0 | Repository, governance, packaging, CI | Complete |
 | 1 | Artifact and config contracts | Complete |
-| 2 | Market data | In progress (core + local loader complete) |
+| 2 | Market data | Complete |
 | 3 | Backtest | In progress (local US/HK executable slice complete) |
 | 4 | Factors and Alpha Zoo | In progress (operator surface complete) |
 | 5 | Journal and Shadow Account | Pending |
