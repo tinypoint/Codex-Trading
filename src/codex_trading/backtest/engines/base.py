@@ -66,6 +66,7 @@ class BaseEngine(ABC):
         self.trades: list[TradeRecord] = []
         self.equity_snapshots: list[EquitySnapshot] = []
         self._bar_idx = 0
+        self._active_symbol = ""
 
     @abstractmethod
     def can_execute(
@@ -99,6 +100,35 @@ class BaseEngine(ABC):
         """Apply market-specific within-bar hooks."""
         del symbol, bar, timestamp
 
+    def _calc_pnl(
+        self,
+        symbol: str,
+        direction: int,
+        size: float,
+        entry_price: float,
+        exit_price: float,
+    ) -> float:
+        del symbol
+        return direction * size * (exit_price - entry_price)
+
+    def _calc_margin(
+        self,
+        symbol: str,
+        size: float,
+        price: float,
+        leverage: float,
+    ) -> float:
+        del symbol
+        return size * price / leverage
+
+    def _calc_raw_size(self, symbol: str, target_notional: float, price: float) -> float:
+        del symbol
+        return target_notional / price
+
+    def _leverage_for_symbol(self, symbol: str) -> float:
+        del symbol
+        return self.default_leverage
+
     def _equity(self, close: pd.DataFrame, timestamp: pd.Timestamp) -> float:
         value = self.capital
         for position in self.positions.values():
@@ -108,8 +138,19 @@ class BaseEngine(ABC):
                 position.symbol,
                 position.entry_price,
             )
-            margin = position.size * position.entry_price / position.leverage
-            pnl = position.direction * position.size * (price - position.entry_price)
+            margin = self._calc_margin(
+                position.symbol,
+                position.size,
+                position.entry_price,
+                position.leverage,
+            )
+            pnl = self._calc_pnl(
+                position.symbol,
+                position.direction,
+                position.size,
+                position.entry_price,
+                price,
+            )
             value += margin + pnl
         return value
 
@@ -126,10 +167,11 @@ class BaseEngine(ABC):
         if not self.can_execute(symbol, direction, bar):
             return
         raw_price = float(bar.get("open", bar["close"]))
+        self._active_symbol = symbol
         price = self.apply_slippage(raw_price, direction)
-        leverage = self.default_leverage
+        leverage = self._leverage_for_symbol(symbol)
         desired = abs(weight) * equity * leverage
-        raw_size = desired / price
+        raw_size = self._calc_raw_size(symbol, desired, price)
         size = self.round_size(raw_size, price)
         commission = self.calc_commission(
             size,
@@ -137,7 +179,7 @@ class BaseEngine(ABC):
             direction,
             is_open=True,
         )
-        margin = size * price / leverage
+        margin = self._calc_margin(symbol, size, price, leverage)
         if margin + commission > self.capital:
             low, high = 0.0, 1.0
             for _ in range(50):
@@ -149,7 +191,7 @@ class BaseEngine(ABC):
                     direction,
                     is_open=True,
                 )
-                candidate_margin = candidate * price / leverage
+                candidate_margin = self._calc_margin(symbol, candidate, price, leverage)
                 if candidate_margin + candidate_commission <= self.capital + 1e-9:
                     low = scale
                     size = candidate
@@ -181,9 +223,21 @@ class BaseEngine(ABC):
         position = self.positions.pop(symbol, None)
         if position is None:
             return
-        pnl = position.direction * position.size * (price - position.entry_price)
-        margin = position.size * position.entry_price / position.leverage
-        exit_margin = position.size * price / position.leverage
+        pnl = self._calc_pnl(
+            symbol,
+            position.direction,
+            position.size,
+            position.entry_price,
+            price,
+        )
+        margin = self._calc_margin(
+            symbol,
+            position.size,
+            position.entry_price,
+            position.leverage,
+        )
+        exit_margin = self._calc_margin(symbol, position.size, price, position.leverage)
+        self._active_symbol = symbol
         exit_commission = self.calc_commission(
             position.size,
             price,
@@ -261,7 +315,12 @@ class BaseEngine(ABC):
                 snapshot_equity
                 - self.capital
                 - sum(
-                    position.size * position.entry_price / position.leverage
+                    self._calc_margin(
+                        position.symbol,
+                        position.size,
+                        position.entry_price,
+                        position.leverage,
+                    )
                     for position in self.positions.values()
                 )
             )
