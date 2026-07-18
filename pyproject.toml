@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codex-trading"
+version = "0.1.0"
+description = "Codex-native financial research and trading analysis tools"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Codex-Trading Contributors" }]
+dependencies = [
+  "fastmcp>=2.12,<3",
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "pydantic>=2.10,<3",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+analysis = ["scipy>=1.14,<2", "scikit-learn>=1.5,<2", "duckdb>=1.2,<2"]
+ashare = ["akshare>=1.16"]
+crypto = ["ccxt>=4.4,<5"]
+reports = ["jinja2>=3.1,<4", "matplotlib>=3.9,<4"]
+dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.11,<1"]
+
+[project.scripts]
+codex-trading = "codex_trading.cli.main:app"
+codex-trading-mcp = "codex_trading.mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codex_trading"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "integration: tests requiring network or external services",
+  "parity: characterization tests against the frozen source baseline",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+

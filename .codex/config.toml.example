@@ -1,0 +1,5 @@
+[mcp_servers.codex_trading]
+command = "uv"
+args = ["run", "codex-trading-mcp"]
+cwd = "/absolute/path/to/Codex-Trading"
+
