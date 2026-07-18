@@ -1,0 +1,20 @@
+Codex-Trading qlib158 zoo
+========================
+
+This subpackage adapts the Alpha158 feature catalogue from:
+
+    Microsoft Qlib — https://github.com/microsoft/qlib
+    Pinned commit: d5379c520f66a39953bad76234a7019a72796fd0
+    Pinned path:   qlib/contrib/data/handler.py (class Alpha158)
+                   qlib/contrib/data/loader.py  (class Alpha158DL)
+    License:       Apache License, Version 2.0
+    Copyright:     (c) Microsoft Corporation. All rights reserved.
+
+The upstream microsoft/qlib repository did not ship a root NOTICE file at the
+pinned commit. This file records that absence and provides a stable downstream
+attribution surface. Implementations are rewritten on top of Codex-Trading
+factor operators; per-file headers must cite the upstream commit and path.
+
+Migrated and modified from the Vibe-Trading qlib158 attribution surface at
+commit 67a393e4574865e8ab9b1b3f9a9fd1d7ab337343.
+

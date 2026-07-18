@@ -30,3 +30,5 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/backtest/runner.py` and generated SignalEngine loading | `src/codex_trading/backtest/runner.py` | ADAPT | runner parity/security tests | In-process local runner with AST I/O guard; hardened subprocess remains pending | MIT |
 | `agent/backtest/engines/china_a.py` | `src/codex_trading/backtest/engines/china_a.py` | COPY/ADAPT | `tests/parity/test_market_engines.py` | A-share direction, T+1, limits, lots, fees, and slippage retained | MIT |
 | `agent/backtest/engines/crypto.py` | `src/codex_trading/backtest/engines/crypto.py` | COPY/ADAPT | `tests/parity/test_market_engines.py` | Core sizing/fees/slippage retained; funding/liquidation hook pending | MIT |
+| `agent/src/factors/base.py` | `src/codex_trading/factors/base.py` | COPY/ADAPT | `tests/factors/test_base.py` | NumPy backend used directly; causal/NaN/inf contracts preserved | MIT |
+| `agent/src/factors/zoo/qlib158/{LICENSE.md,NOTICE}` | matching target subtree | COPY/ADAPT | notice inventory | Codex-Trading modification and source baseline recorded | Apache-2.0 attribution |
