@@ -24,3 +24,7 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/backtest/models.py` | `src/codex_trading/backtest/models.py` | COPY | metrics parity tests | Dataclass fields unchanged | MIT |
 | `agent/backtest/metrics.py` | `src/codex_trading/backtest/metrics.py` | COPY/ADAPT | `tests/parity/test_backtest_metrics.py` | Imports and typing modernized; formulas unchanged | MIT |
 | `agent/mcp_server.py::get_market_data` | `src/codex_trading/mcp/server.py::get_market_data` | COPY/ADAPT | `tests/contract/test_mcp_market_data.py` | Tool name, parameters, defaults, and string JSON return preserved | MIT |
+| `agent/backtest/engines/base.py::_align` | `src/codex_trading/backtest/engines/base.py::align_signals` | COPY/ADAPT | `tests/parity/test_backtest_runner.py` | Next-bar-open shift, clipping, fill limit, and gross normalization preserved | MIT |
+| `agent/backtest/engines/base.py` execution/artifacts | `src/codex_trading/backtest/engines/base.py` | ADAPT | `tests/parity/test_backtest_runner.py` | First executable slice covers local US/HK; remaining market hooks pending | MIT |
+| `agent/backtest/engines/global_equity.py` | `src/codex_trading/backtest/engines/global_equity.py` | COPY/ADAPT | runner parity test | US/HK fee, lot, and slippage defaults preserved | MIT |
+| `agent/backtest/runner.py` and generated SignalEngine loading | `src/codex_trading/backtest/runner.py` | ADAPT | runner parity/security tests | In-process local runner with AST I/O guard; hardened subprocess remains pending | MIT |
