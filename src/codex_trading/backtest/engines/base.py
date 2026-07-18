@@ -6,6 +6,7 @@ from typing import Any
 
 import pandas as pd
 
+from codex_trading.artifacts.json_io import write_strict_json
 from codex_trading.backtest.metrics import (
     by_exit_reason_stats,
     by_symbol_stats,
@@ -13,6 +14,7 @@ from codex_trading.backtest.metrics import (
     calc_trade_turnover_series,
 )
 from codex_trading.backtest.models import EquitySnapshot, Position, TradeRecord
+from codex_trading.backtest.validation import run_validation
 
 
 def _market(code: str) -> str:
@@ -350,6 +352,7 @@ class BaseEngine(ABC):
         )
         metrics["by_symbol"] = by_symbol_stats(self.trades)
         metrics["by_exit_reason"] = by_exit_reason_stats(self.trades)
+        validation = run_validation(config, equity, seed=int(config.get("seed", 0)))
         self.write_artifacts(
             run_dir,
             data_map,
@@ -359,6 +362,7 @@ class BaseEngine(ABC):
             benchmark_return,
             targets,
             metrics,
+            validation,
         )
         return metrics
 
@@ -372,6 +376,7 @@ class BaseEngine(ABC):
         benchmark_return: pd.Series,
         targets: pd.DataFrame,
         metrics: dict[str, Any],
+        validation: dict[str, object],
     ) -> None:
         output = run_dir / "artifacts"
         output.mkdir(parents=True, exist_ok=True)
@@ -439,6 +444,8 @@ class BaseEngine(ABC):
         )
         flat = {key: value for key, value in metrics.items() if not isinstance(value, dict)}
         pd.DataFrame([flat]).to_csv(output / "metrics.csv", index=False)
+        if validation:
+            write_strict_json(output / "validation.json", validation)
 
     @staticmethod
     def _safe_price(
