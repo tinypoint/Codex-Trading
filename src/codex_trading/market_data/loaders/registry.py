@@ -68,7 +68,7 @@ def register(cls: type[Any]) -> type[Any]:
 
 
 def _ensure_registered() -> None:
-    from codex_trading.market_data.loaders import local, okx, yahoo  # noqa: F401
+    from codex_trading.market_data.loaders import local, okx, tencent, yahoo  # noqa: F401
 
 
 def resolve_loader(market: str) -> Any:
