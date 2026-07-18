@@ -8,7 +8,7 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `LICENSE` | `LICENSE` | COPY | n/a | Adds Codex-Trading copyright | MIT |
 | `NOTICE` | `NOTICE` | ADAPT | n/a | Paths point to the new package | MIT/attribution |
 | `agent/backtest/` | `src/codex_trading/backtest/` | COPY/ADAPT | parity/backtest | Package imports only | MIT |
-| `agent/src/factors/` | `src/codex_trading/factors/` | COPY/ADAPT | factors/parity | Package imports only | Mixed; retain subtree files |
+| `agent/src/factors/` | `src/codex_trading/factors/` | COPY/ADAPT | `tests/factors/` | Complete 461-factor registry; package imports adapted; bench accepts explicit panel instead of harness universe loader | Mixed; subtree notices retained |
 | `agent/src/skills/` | `.agents/skills/` | ADAPT | skill validation | Codex-native tool references | MIT |
 | `agent/src/swarm/presets/` | `presets/teams/` | DEFER/COPY | schema validation | No swarm runtime | MIT |
 | `agent/src/agent/` | none | REPLACE | Codex E2E | Codex owns harness | MIT |
@@ -37,3 +37,6 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/backtest/run_card.py` | `src/codex_trading/backtest/run_card.py` | COPY/ADAPT | `tests/contract/test_run_card.py` | Core JSON/Markdown, config/strategy/artifact hashes retained; IRR artifact refs deferred | MIT |
 | `agent/src/factors/base.py` | `src/codex_trading/factors/base.py` | COPY/ADAPT | `tests/factors/test_base.py` | NumPy backend used directly; causal/NaN/inf contracts preserved | MIT |
 | `agent/src/factors/zoo/qlib158/{LICENSE.md,NOTICE}` | matching target subtree | COPY/ADAPT | notice inventory | Codex-Trading modification and source baseline recorded | Apache-2.0 attribution |
+| `agent/src/factors/registry.py` | `src/codex_trading/factors/registry.py` | COPY/ADAPT | registry/inventory/lookahead tests | Module namespace changed; AST metadata loading and lazy compute retained | MIT |
+| `agent/src/factors/zoo/{alpha101,gtja191,qlib158,academic,fundamental}` | matching target zoos | COPY/ADAPT | 23 formula goldens, 461-factor lookahead sentinel | All 461 registered formulas migrated; per-zoo license files retained | Mixed; see subtree files |
+| `agent/src/factors/factor_analysis_core.py`, `bench_runner.py` | `src/codex_trading/factors/{analysis,bench}.py` | ADAPT | `tests/factors/test_bench.py` | IC/IR/category schemas retained; accepts an explicit panel because harness-owned universe tools are not migrated | MIT |

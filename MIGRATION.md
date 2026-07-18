@@ -32,7 +32,7 @@ must be separate, later changes.
 | 1 | Artifact and config contracts | Complete |
 | 2 | Market data | Complete |
 | 3 | Backtest | Complete |
-| 4 | Factors and Alpha Zoo | In progress (operator surface complete) |
+| 4 | Factors and Alpha Zoo | Complete |
 | 5 | Journal and Shadow Account | Pending |
 | 6 | Read-only trading connectors | Pending |
 | 7 | Trading MCP | Pending |
@@ -60,3 +60,12 @@ must be separate, later changes.
   hostile-code OS sandbox: pandas/NumPy APIs can still access host-readable
   paths. Deployments accepting untrusted users must add a container or VM
   boundary.
+
+## Phase 4 inventory
+
+The bundled registry loads 461 factors without scan failures: Alpha101 (101),
+GTJA191 (191), Qlib158-compatible (154), academic (11), and fundamental (4).
+The built wheel contains all 467 zoo Python/package files and required license
+notices; the current pure-Python wheel is approximately 0.6 MB compressed.
+Generated formula modules are excluded from automatic Ruff reformatting so the
+frozen formulas remain mechanically comparable to the migration source.

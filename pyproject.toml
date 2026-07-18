@@ -44,6 +44,7 @@ markers = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
+extend-exclude = ["src/codex_trading/factors/zoo"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
@@ -59,6 +60,3 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
   "I001",
   "SIM300",
 ]
-
-[tool.ruff.format]
-exclude = ["src/codex_trading/factors/zoo"]
