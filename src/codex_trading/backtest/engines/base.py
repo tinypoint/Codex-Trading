@@ -88,6 +88,15 @@ class BaseEngine(ABC):
     @abstractmethod
     def apply_slippage(self, price: float, direction: int) -> float: ...
 
+    def on_bar(
+        self,
+        symbol: str,
+        bar: pd.Series,
+        timestamp: pd.Timestamp,
+    ) -> None:
+        """Apply market-specific within-bar hooks."""
+        del symbol, bar, timestamp
+
     def _equity(self, close: pd.DataFrame, timestamp: pd.Timestamp) -> float:
         value = self.capital
         for position in self.positions.values():
@@ -242,6 +251,9 @@ class BaseEngine(ABC):
                     and timestamp in data_map[code].index
                 ):
                     self._open(code, target, data_map[code], timestamp, equity)
+            for code in codes:
+                if timestamp in data_map[code].index:
+                    self.on_bar(code, data_map[code].loc[timestamp], timestamp)
             snapshot_equity = self._equity(close, timestamp)
             unrealized = (
                 snapshot_equity

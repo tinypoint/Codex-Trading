@@ -7,6 +7,8 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from codex_trading.backtest.engines.china_a import ChinaAEngine
+from codex_trading.backtest.engines.crypto import CryptoEngine
 from codex_trading.backtest.engines.global_equity import GlobalEquityEngine
 from codex_trading.contracts.config import load_backtest_config
 from codex_trading.market_data.loaders.local import LocalLoader
@@ -93,8 +95,13 @@ def run_backtest_directory(run_dir: Path) -> dict[str, Any]:
         if signal_class is None:
             raise TypeError("signal_engine.py must define SignalEngine")
         codes = config.get("codes", [])
-        market = "hk" if codes and all(code.endswith(".HK") for code in codes) else "us"
-        engine = GlobalEquityEngine(config, market=market)
+        if codes and all(code.endswith((".SZ", ".SH", ".BJ")) for code in codes):
+            engine = ChinaAEngine(config)
+        elif codes and all(code.endswith("-USDT") for code in codes):
+            engine = CryptoEngine(config)
+        else:
+            market = "hk" if codes and all(code.endswith(".HK") for code in codes) else "us"
+            engine = GlobalEquityEngine(config, market=market)
         metrics = engine.run_backtest(
             config,
             LocalLoader(),
