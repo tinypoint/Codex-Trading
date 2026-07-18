@@ -13,6 +13,7 @@ from codex_trading.market_data.service import (
     DEFAULT_MAX_ROWS,
     fetch_market_data_json,
 )
+from codex_trading.mcp.research import register_research_tools
 from codex_trading.mcp.trading import register_trading_tools
 from codex_trading.shadow_account.backtester import (
     load_cached_result,
@@ -27,6 +28,7 @@ from codex_trading.shadow_account.scanner import scan_today_signals
 from codex_trading.shadow_account.storage import load_profile, save_profile
 
 mcp = FastMCP("Codex Trading")
+register_research_tools(mcp)
 register_trading_tools(mcp)
 
 
