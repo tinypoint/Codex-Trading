@@ -11,6 +11,18 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "aeventkit"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5c/8c/c08db1a1910f8d04ec6a524de522edd0bac181bdf94dbb01183f7685cd77/aeventkit-2.1.0.tar.gz", hash = "sha256:4e7d81bb0a67227121da50a23e19e5bbf13eded541a9f4857eeb6b7b857b738a", size = 24703, upload-time = "2025-06-22T15:54:03.961Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/8c/2a4b912b1afa201b25bdd0f5bccf96d5a8b5dccb6131316a8dd2d9cabcc1/aeventkit-2.1.0-py3-none-any.whl", hash = "sha256:962d43f79e731ac43527f2d0defeed118e6dbaa85f1487f5667540ebb8f00729", size = 26678, upload-time = "2025-06-22T15:54:02.141Z" },
+]
+
+[[package]]
 name = "aiohappyeyeballs"
 version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -546,6 +558,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pydantic" },
     { name = "pyyaml" },
+    { name = "requests" },
     { name = "scikit-learn" },
     { name = "typer" },
     { name = "xlrd" },
@@ -567,6 +580,12 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
 ]
+ibkr = [
+    { name = "ib-async" },
+]
+longbridge = [
+    { name = "longbridge" },
+]
 reports = [
     { name = "matplotlib" },
     { name = "weasyprint" },
@@ -578,7 +597,9 @@ requires-dist = [
     { name = "ccxt", marker = "extra == 'crypto'", specifier = ">=4.4,<5" },
     { name = "duckdb", marker = "extra == 'analysis'", specifier = ">=1.2,<2" },
     { name = "fastmcp", specifier = ">=2.12,<3" },
+    { name = "ib-async", marker = "extra == 'ibkr'", specifier = ">=2.0,<3" },
     { name = "jinja2", specifier = ">=3.1,<4" },
+    { name = "longbridge", marker = "extra == 'longbridge'", specifier = ">=0.2.5,<5" },
     { name = "matplotlib", marker = "extra == 'reports'", specifier = ">=3.9,<4" },
     { name = "numpy", specifier = ">=2.0,<3" },
     { name = "openpyxl", specifier = ">=3.1,<4" },
@@ -587,6 +608,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3,<9" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6,<7" },
     { name = "pyyaml", specifier = ">=6,<7" },
+    { name = "requests", specifier = ">=2.32,<3" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11,<1" },
     { name = "scikit-learn", specifier = ">=1.5,<2" },
     { name = "scipy", marker = "extra == 'analysis'", specifier = ">=1.14,<2" },
@@ -594,7 +616,7 @@ requires-dist = [
     { name = "weasyprint", marker = "extra == 'reports'", specifier = ">=62,<70" },
     { name = "xlrd", specifier = ">=2.0,<3" },
 ]
-provides-extras = ["analysis", "ashare", "crypto", "reports", "dev"]
+provides-extras = ["analysis", "ashare", "crypto", "ibkr", "longbridge", "reports", "dev"]
 
 [[package]]
 name = "coincurve"
@@ -1240,6 +1262,20 @@ wheels = [
 ]
 
 [[package]]
+name = "ib-async"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aeventkit" },
+    { name = "nest-asyncio" },
+    { name = "tzdata" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/30/4d/dfc1da8224c3ffcdcd668da7283c4e5f14239a07f83ea66af99700296fc3/ib_async-2.1.0.tar.gz", hash = "sha256:6a03a87d6c06acacb0217a5bea60a8a168ecd5b5a7e86e1c73678d5b48cbc796", size = 87678, upload-time = "2025-12-08T01:42:32.004Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/80/e7/8f33801788c66f15e9250957ff7f53a8000843f79af1a3ed7a96def0e96b/ib_async-2.1.0-py3-none-any.whl", hash = "sha256:f6d8b991bdbd6dd38e700c61b3dced06ebe0f14be4e5263e2ef10ba10b88d434", size = 88876, upload-time = "2025-12-08T01:42:30.883Z" },
+]
+
+[[package]]
 name = "idna"
 version = "3.18"
 source = { registry = "https://pypi.org/simple" }
@@ -1490,6 +1526,34 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0f/41/c5f71f9f00aabcc71fee8b7475e3f64747282580c2fe748961ba29b18385/kiwisolver-1.5.0-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl", hash = "sha256:f6764a4ccab3078db14a632420930f6186058750df066b8ea2a7106df91d3203", size = 138036, upload-time = "2026-03-09T13:15:36.894Z" },
     { url = "https://files.pythonhosted.org/packages/fa/06/7399a607f434119c6e1fdc8ec89a8d51ccccadf3341dee4ead6bd14caaf5/kiwisolver-1.5.0-graalpy312-graalpy250_312_native-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c31c13da98624f957b0fb1b5bae5383b2333c2c3f6793d9825dd5ce79b525cb7", size = 194295, upload-time = "2026-03-09T13:15:38.22Z" },
     { url = "https://files.pythonhosted.org/packages/b5/91/53255615acd2a1eaca307ede3c90eb550bae9c94581f8c00081b6b1c8f44/kiwisolver-1.5.0-graalpy312-graalpy250_312_native-win_amd64.whl", hash = "sha256:1f1489f769582498610e015a8ef2d36f28f505ab3096d0e16b4858a9ec214f57", size = 75987, upload-time = "2026-03-09T13:15:39.65Z" },
+]
+
+[[package]]
+name = "longbridge"
+version = "4.3.3"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7a/7a/727e965904faf1324149eb46747f2507f6123c8cffa9f216c9f6c7910283/longbridge-4.3.3-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:f29506f3810b3bc6634fb83f64daaf2c6d445acf90a7e110cd476f857644e309", size = 10502754, upload-time = "2026-06-26T08:29:34.576Z" },
+    { url = "https://files.pythonhosted.org/packages/37/20/4bdfa6172189bb260e0ab9317470bab85cceb0b78b4bb9840a2afc213296/longbridge-4.3.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:32ce2130dd76b86a6185cbb83a09ae018e6f493bfb344daea03e7c622d14c14e", size = 10023235, upload-time = "2026-06-26T08:29:36.616Z" },
+    { url = "https://files.pythonhosted.org/packages/62/fe/f0a5669ea5c20587225a0691aea257e4bb0828e86a6591c96015ca0238b7/longbridge-4.3.3-cp312-cp312-manylinux_2_39_aarch64.whl", hash = "sha256:8b1249a28386d3a91e9779e2be10b5b9773a584527712440eef570ca1803dbec", size = 10487338, upload-time = "2026-06-26T08:29:38.75Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/06/ee71e9c073df82aeac942f303429dcfe2148da3a4843b5a289101f51a009/longbridge-4.3.3-cp312-cp312-manylinux_2_39_x86_64.whl", hash = "sha256:c493ca3565da156051dc6442e40b20e1ce1bbd761ac87e51d94d3309eb492f9b", size = 10587320, upload-time = "2026-06-26T08:29:40.969Z" },
+    { url = "https://files.pythonhosted.org/packages/74/58/e8a51ca7d9213ec7da12700a6206c33c71a8faf1a3062338eb170d3ed6cf/longbridge-4.3.3-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:5b37180343fcc9bfd366193626d8a4c62d9b551d3acff1a13952905a94e9c307", size = 10658807, upload-time = "2026-06-26T08:29:43.229Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/5e/2f3e7dd2626fb8fd0723ae0de96e4a71d098a49a7271eb74679706cc9902/longbridge-4.3.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:1fe2cb0114925ff25287b4b227f3367cab4837fc5aeb92f29f373f13ceee86d1", size = 10837954, upload-time = "2026-06-26T08:29:45.42Z" },
+    { url = "https://files.pythonhosted.org/packages/28/f8/d603f2beece451f0ecef761af020f7eae64315176dadd89fdc4a435a4d6c/longbridge-4.3.3-cp312-cp312-win_amd64.whl", hash = "sha256:c44adb9e3a35fe87d809e6f6dfab2f0de2a8a3ef3d0fa103a600b7066acc70ab", size = 11038053, upload-time = "2026-06-26T08:29:47.445Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/42/203800b9c68e1884da3d958ea25607faffe2121b944f8e95a7cc1fe0a3d1/longbridge-4.3.3-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:e452264ba95c7899186610794b25b226062d55dad4250e23e666aa6b325cd2cf", size = 10500877, upload-time = "2026-06-26T08:29:50.232Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/7f/4201281e31ee5cd4aa77c94de745678cb8e19c15f631d4f280f15c88468f/longbridge-4.3.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:0ecea544b50440b3350481c80ff0e844ea7719f13c9c1ba36b3eef8d6d3aba99", size = 10021878, upload-time = "2026-06-26T08:29:52.565Z" },
+    { url = "https://files.pythonhosted.org/packages/94/ee/6461a7ba8d7205966137481fc2418742fbb95c739516f55ea1a1ac2c871e/longbridge-4.3.3-cp313-cp313-manylinux_2_39_aarch64.whl", hash = "sha256:6ff1f7996eff5698fdc417e4d86df48ea2c9af447fdb84fb2501803711b1f62e", size = 10486725, upload-time = "2026-06-26T08:29:54.442Z" },
+    { url = "https://files.pythonhosted.org/packages/da/49/9dd5adb723904ad9976f1be23aa7f8fe8a80ef258723b5b40bd3ae3fe0b3/longbridge-4.3.3-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:2d7782710f0620b341e7aed8fbe12e8bd68c69564cb2e9cbeefd5f1d5b79916d", size = 10587207, upload-time = "2026-06-26T08:29:56.422Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/c8/fd3f5e62b574b7d007350b811d15a73208e28e06e654552383bbb27fb88d/longbridge-4.3.3-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:0edf537d2c62d419df1056bce36a93de1aee6e8a09efa48eb64d5ca94ef8f7c2", size = 10658380, upload-time = "2026-06-26T08:29:58.416Z" },
+    { url = "https://files.pythonhosted.org/packages/81/e0/9713f256b1f9d3e96d4e60a9090194fb8d1c11096048088b0d7f73200b69/longbridge-4.3.3-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:769fc20a0dddb019a07c48e37a69a0fb2ebb7b753fe14950558126495478b3d1", size = 10837595, upload-time = "2026-06-26T08:30:00.46Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/72/5e0bd5756c620565ba39616ca19ea9533ac9e1325ef0a665fb76055b83ad/longbridge-4.3.3-cp313-cp313-win_amd64.whl", hash = "sha256:99a03c3ffadbd843df6e906bd28295915bda7b65f3ebc953c21878c44d05db08", size = 11037995, upload-time = "2026-06-26T08:30:02.528Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/a2/60bb6e17604a41fe6cf5b8ccf519de35bd98cf1172d2fb446a8b48cec4e1/longbridge-4.3.3-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:3092f6f13c6bd097e834568eb672b836de548c04e0c70118db86984c4dbf2a3b", size = 10500415, upload-time = "2026-06-26T08:30:04.613Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/77/9058885ed94fb6e6afe1071b6e3e92f8721ff8693263ce4547a827d1062e/longbridge-4.3.3-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:8a1d3915da44ad0ad64a4c800f520b3b7cbc7f1f7a8289caa09ccd20a39a25ba", size = 10023515, upload-time = "2026-06-26T08:30:07.088Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/bf/18f66d319d08e9b307c64a112be4de24a571deabc1aa9b46fe20fef37924/longbridge-4.3.3-cp314-cp314-manylinux_2_39_aarch64.whl", hash = "sha256:fd0815bfadd2dedf70792e6878ae817442ead20c1011d738a5fba4af219cc201", size = 10481381, upload-time = "2026-06-26T08:30:10.047Z" },
+    { url = "https://files.pythonhosted.org/packages/25/38/1909261a07c9c57b8cb811302388c0bc139757ffe8059b82b452ed49a53f/longbridge-4.3.3-cp314-cp314-manylinux_2_39_x86_64.whl", hash = "sha256:ab6a14467c4420e5160fb3d0278f7665e07ce0a543509caa8f9f1992573e5741", size = 10572819, upload-time = "2026-06-26T08:30:12.86Z" },
+    { url = "https://files.pythonhosted.org/packages/90/e2/0cb67a5298701eaf80d6443260afd71d3e2ee78460910bfdcf6bfc571124/longbridge-4.3.3-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:8e2100f62f5778b6783a9eba41899aaca2dfd4feda498595d4880f833e36567b", size = 10656289, upload-time = "2026-06-26T08:30:15.402Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/0c/693c76beb9c94b5e261943783dd75f164d7fd8ec852096d6fe1b3dd4cabf/longbridge-4.3.3-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:e47dc7b8531f832389abe892ce9b0a9bacd3f0f410b791b1620de0a24407f308", size = 10838718, upload-time = "2026-06-26T08:30:17.596Z" },
+    { url = "https://files.pythonhosted.org/packages/af/d2/cbb3bd6f54c8cf49f89198f37cfc75b0003e440d1f2c0a5b7e30d3721cef/longbridge-4.3.3-cp314-cp314-win_amd64.whl", hash = "sha256:d4790f7847d1a76be4efa9c69addd5f0bf6d4ef9c8dbccecebcbc8faa219e0b1", size = 11025258, upload-time = "2026-06-26T08:30:19.766Z" },
 ]
 
 [[package]]
@@ -1914,6 +1978,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/2b/1d/58946e5aab18393e793bd4add6985b95d0e01c3a2d832f38f54468b10dcd/narwhals-2.24.0.tar.gz", hash = "sha256:b5c0f684ccd9d7475b564111e319a4964abcf2baf79d3cf6b1003d06ac9b828d", size = 661143, upload-time = "2026-07-13T10:49:19.086Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7e/85/a5bfaebfd305ac18b57b0854d74e37e586809061a91fda62f0bd50c8518e/narwhals-2.24.0-py3-none-any.whl", hash = "sha256:42fdedf44e5b2ca7505630d45b4ac3058f38d8485cba9fe1652ca23152df7489", size = 461030, upload-time = "2026-07-13T10:49:17.571Z" },
+]
+
+[[package]]
+name = "nest-asyncio"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/f8/51569ac65d696c8ecbee95938f89d4abf00f47d58d48f6fbabfe8f0baefe/nest_asyncio-1.6.0.tar.gz", hash = "sha256:6f172d5449aca15afd6c646851f4e31e02c598d553a667e38cafa997cfec55fe", size = 7418, upload-time = "2024-01-21T14:25:19.227Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/c4/c2971a3ba4c6103a3d10c4b0f24f461ddc027f0f09763220cf35ca1401b3/nest_asyncio-1.6.0-py3-none-any.whl", hash = "sha256:87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c", size = 5195, upload-time = "2024-01-21T14:25:17.223Z" },
 ]
 
 [[package]]
@@ -3176,11 +3249,11 @@ wheels = [
 
 [[package]]
 name = "tzdata"
-version = "2026.3"
+version = "2025.3"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/92/ff/5a28bdfd8c3ebec42564ac7d0e54ca3db65044a9314a97f9564fa7a1e926/tzdata-2026.3.tar.gz", hash = "sha256:4a1518b8993086a7982523e071643f3c0e5f213e75b21318e78bcabfff9d1415", size = 198674, upload-time = "2026-07-10T08:50:37.887Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/a7/c202b344c5ca7daf398f3b8a477eeb205cf3b6f32e7ec3a6bac0629ca975/tzdata-2025.3.tar.gz", hash = "sha256:de39c2ca5dc7b0344f2eba86f49d614019d29f060fc4ebc8a417896a620b56a7", size = 196772, upload-time = "2025-12-13T17:45:35.667Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/6d/b53b99a9f2766d095985947a5782f1702cabb129a34f7a802d7197af832f/tzdata-2026.3-py2.py3-none-any.whl", hash = "sha256:dc096730c87af6cab1b171c9d532be840741ff5d459015e7f6947bd7d7e54931", size = 348168, upload-time = "2026-07-10T08:50:36.46Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/b0/003792df09decd6849a5e39c28b513c06e84436a54440380862b5aeff25d/tzdata-2025.3-py2.py3-none-any.whl", hash = "sha256:06a47e5700f3081aab02b2e513160914ff0694bce9947d6b76ebd6bf57cfc5d1", size = 348521, upload-time = "2025-12-13T17:45:33.889Z" },
 ]
 
 [[package]]

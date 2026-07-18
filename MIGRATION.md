@@ -34,7 +34,7 @@ must be separate, later changes.
 | 3 | Backtest | Complete |
 | 4 | Factors and Alpha Zoo | Complete |
 | 5 | Journal and Shadow Account | Complete |
-| 6 | Read-only trading connectors | Pending |
+| 6 | Read-only trading connectors | Complete |
 | 7 | Trading MCP | Pending |
 | 8 | Skills and AGENTS.md | Pending |
 | 9 | Codex end-to-end acceptance | Pending |
@@ -87,3 +87,20 @@ frozen formulas remain mechanically comparable to the migration source.
 - The migrated domain suite contains 130 deterministic journal/shadow tests;
   legacy BaseTool/agent-context discovery tests were intentionally removed and
   replaced by FastMCP contract coverage.
+
+## Phase 6 inventory
+
+- The profile registry covers IBKR, Robinhood, Tiger, Longbridge, Alpaca, OKX,
+  Binance, Futu, Dhan, Shoonya, and Trading 212 across 35 baseline profiles.
+- Every public profile is projected onto read-only capabilities. The service
+  exposes connection checks, account, positions, open orders/executions,
+  quotes, and history only; it has no place/cancel operation.
+- Direct SDK order and cancel entrypoints are rebound to a fail-closed guard,
+  and TAP forwarding rejects every method except GET/HEAD. This applies to
+  paper and live profiles alike.
+- Optional broker SDKs remain lazy imports. Missing SDKs, credentials, or local
+  gateways produce explicit diagnostics; configuration snapshots redact
+  secrets and private files use owner-only permissions.
+- Remote OAuth MCP profiles are inventory records only. They return
+  `external_mcp_required` because Codex owns remote MCP transport/OAuth; this
+  core does not recreate the legacy MCP proxy/session harness.
