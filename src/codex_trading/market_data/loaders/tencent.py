@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
 import pandas as pd
 
 from codex_trading.market_data.loaders.registry import register
@@ -27,7 +31,28 @@ class TencentLoader:
         return result
 
     def fetch_rows(self, code, start_date, end_date, interval):
-        raise RuntimeError("Tencent HTTP transport unavailable")
+        if interval != "1D":
+            raise ValueError("Tencent loader currently supports interval='1D'")
+        raw, exchange = code.split(".", 1)
+        symbol = f"{exchange.lower()}{raw}"
+        params = {"param": f"{symbol},day,{start_date},{end_date},640,qfq"}
+        url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+        with urlopen(f"{url}?{urlencode(params)}", timeout=20) as response:  # noqa: S310
+            payload = json.load(response)
+        item = payload.get("data", {}).get(symbol, {})
+        records = item.get("qfqday") or item.get("day") or []
+        return [
+            {
+                "date": row[0],
+                "open": float(row[1]),
+                "close": float(row[2]),
+                "high": float(row[3]),
+                "low": float(row[4]),
+                "volume": float(row[5]),
+            }
+            for row in records
+            if len(row) >= 6
+        ]
 
 
 DataLoader = TencentLoader
