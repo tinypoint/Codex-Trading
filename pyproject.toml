@@ -12,18 +12,22 @@ license = { file = "LICENSE" }
 authors = [{ name = "Codex-Trading Contributors" }]
 dependencies = [
   "fastmcp>=2.12,<3",
+  "jinja2>=3.1,<4",
   "numpy>=2.0,<3",
+  "openpyxl>=3.1,<4",
   "pandas>=2.2,<3",
   "pydantic>=2.10,<3",
   "pyyaml>=6,<7",
+  "scikit-learn>=1.5,<2",
   "typer>=0.15,<1",
+  "xlrd>=2.0,<3",
 ]
 
 [project.optional-dependencies]
-analysis = ["scipy>=1.14,<2", "scikit-learn>=1.5,<2", "duckdb>=1.2,<2"]
+analysis = ["scipy>=1.14,<2", "duckdb>=1.2,<2"]
 ashare = ["akshare>=1.16"]
 crypto = ["ccxt>=4.4,<5"]
-reports = ["jinja2>=3.1,<4", "matplotlib>=3.9,<4"]
+reports = ["matplotlib>=3.9,<4", "weasyprint>=62,<70"]
 dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.11,<1"]
 
 [project.scripts]
@@ -39,6 +43,7 @@ addopts = "-ra"
 markers = [
   "integration: tests requiring network or external services",
   "parity: characterization tests against the frozen source baseline",
+  "unit: deterministic unit tests",
 ]
 
 [tool.ruff]

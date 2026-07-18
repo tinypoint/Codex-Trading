@@ -97,22 +97,30 @@ def _execute_backtest_directory(run_dir: Path) -> dict[str, Any]:
         mode="python",
         exclude_none=True,
     )
-    if config.get("source") != "local":
-        raise NotImplementedError("the first migrated runner slice accepts source='local' only")
-    bridge = config.get("data_bridge")
-    if not isinstance(bridge, dict):
-        raise ValueError("local runner requires config.data_bridge")
-    bridge_path = root / ".data-bridge.yaml"
-    import yaml
+    source = str(config.get("source", "auto"))
+    bridge_path: Path | None = None
+    previous: Path | None = None
+    if source == "local":
+        bridge = config.get("data_bridge")
+        if not isinstance(bridge, dict):
+            raise ValueError("local runner requires config.data_bridge")
+        bridge_path = root / ".data-bridge.yaml"
+        import yaml
 
-    bridge_path.write_text(
-        yaml.safe_dump(bridge),
-        encoding="utf-8",
-    )
-    from codex_trading.market_data.loaders import local
+        bridge_path.write_text(yaml.safe_dump(bridge), encoding="utf-8")
+        from codex_trading.market_data.loaders import local
 
-    previous = local._CONFIG_PATH
-    local._CONFIG_PATH = bridge_path
+        previous = local._CONFIG_PATH
+        local._CONFIG_PATH = bridge_path
+        loader = LocalLoader()
+    elif source == "auto":
+        from codex_trading.market_data.loaders.auto import AutoLoader
+
+        loader = AutoLoader()
+    else:
+        from codex_trading.market_data.loaders.registry import get_loader_cls_with_fallback
+
+        loader = get_loader_cls_with_fallback(source)()
     try:
         signal_module = _load_signal_module(signal_path)
         signal_class = getattr(signal_module, "SignalEngine", None)
@@ -120,7 +128,7 @@ def _execute_backtest_directory(run_dir: Path) -> dict[str, Any]:
             raise TypeError("signal_engine.py must define SignalEngine")
         codes = config.get("codes", [])
         if config.get("engine") == "options":
-            return run_options_backtest(config, LocalLoader(), signal_class(), root)
+            return run_options_backtest(config, loader, signal_class(), root)
         markets = {
             "china_a"
             if code.endswith((".SZ", ".SH", ".BJ"))
@@ -144,14 +152,18 @@ def _execute_backtest_directory(run_dir: Path) -> dict[str, Any]:
             engine = GlobalEquityEngine(config, market=market)
         metrics = engine.run_backtest(
             config,
-            LocalLoader(),
+            loader,
             signal_class(),
             root,
             bars_per_year=252,
         )
     finally:
-        local._CONFIG_PATH = previous
-        bridge_path.unlink(missing_ok=True)
+        if source == "local":
+            from codex_trading.market_data.loaders import local
+
+            assert previous is not None and bridge_path is not None
+            local._CONFIG_PATH = previous
+            bridge_path.unlink(missing_ok=True)
     return metrics
 
 

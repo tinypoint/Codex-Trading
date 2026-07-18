@@ -33,7 +33,7 @@ must be separate, later changes.
 | 2 | Market data | Complete |
 | 3 | Backtest | Complete |
 | 4 | Factors and Alpha Zoo | Complete |
-| 5 | Journal and Shadow Account | Pending |
+| 5 | Journal and Shadow Account | Complete |
 | 6 | Read-only trading connectors | Pending |
 | 7 | Trading MCP | Pending |
 | 8 | Skills and AGENTS.md | Pending |
@@ -69,3 +69,21 @@ The built wheel contains all 467 zoo Python/package files and required license
 notices; the current pure-Python wheel is approximately 0.6 MB compressed.
 Generated formula modules are excluded from automatic Ruff reformatting so the
 frozen formulas remain mechanically comparable to the migration source.
+
+## Phase 5 inventory
+
+- Broker journal parsing covers Tonghuashun, Eastmoney, Futu, and generic
+  CSV/XLS/XLSX statements with normalized symbols, markets, sides, fees, and
+  FIFO roundtrips.
+- Behavioral analysis preserves profile, disposition-effect, overtrading,
+  momentum-chasing, anchoring, and filtering contracts.
+- Shadow Account preserves causal price features, rule extraction,
+  persistence, generated SignalEngine/config artifacts, multi-market replay,
+  delta-PnL attribution, research scanning, and eight-section HTML reporting.
+- PDF and chart rendering remain optional. HTML is always emitted; no font is
+  downloaded implicitly, and missing matplotlib/weasyprint degrades explicitly.
+- Storage moved from `~/.vibe-trading` to `~/.codex-trading` and can be
+  redirected with `CODEX_TRADING_HOME`.
+- The migrated domain suite contains 130 deterministic journal/shadow tests;
+  legacy BaseTool/agent-context discovery tests were intentionally removed and
+  replaced by FastMCP contract coverage.

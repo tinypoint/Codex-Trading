@@ -63,7 +63,8 @@ tool counts, current time, and session memory do not belong in `AGENTS.md`.
 - `uv` with a standard `pyproject.toml`; hatchling build backend.
 - FastMCP pinned to a compatible major range.
 - Pydantic v2 contracts.
-- pandas and NumPy for baseline parity; SciPy/scikit-learn/DuckDB extras.
+- pandas and NumPy for baseline parity; scikit-learn (and its SciPy runtime)
+  for Shadow extraction; DuckDB as an advanced-analysis extra.
 - Typer for deterministic domain commands.
 - pytest, Ruff, and later a type checker.
 - Optional provider packages grouped by extras.
@@ -320,4 +321,3 @@ Codex CLI
   → baseline-compatible backtest
   → metrics/equity/trades artifacts
 ```
-
