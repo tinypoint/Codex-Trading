@@ -366,6 +366,7 @@ class BaseEngine(ABC):
         if len(dates):
             timestamp = dates[-1]
             for code, position in list(self.positions.items()):
+                self._active_symbol = code
                 raw = self._safe_price(
                     close,
                     timestamp,

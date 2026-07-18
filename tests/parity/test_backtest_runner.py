@@ -116,3 +116,32 @@ def test_generated_signal_engine_cannot_read_files(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="forbidden builtin: open"):
         run_backtest_directory(run_dir)
+
+
+def test_generated_signal_engine_imports_are_allowlisted(tmp_path: Path) -> None:
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    _write_run(run_dir)
+    (run_dir / "code" / "signal_engine.py").write_text(
+        "import http.client\nclass SignalEngine:\n    pass\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="unsupported module: http"):
+        run_backtest_directory(run_dir)
+
+
+def test_isolated_worker_is_terminated_on_timeout(tmp_path: Path) -> None:
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    _write_run(run_dir)
+    (run_dir / "code" / "signal_engine.py").write_text(
+        "class SignalEngine:\n"
+        "    def generate(self, data_map):\n"
+        "        while True:\n"
+        "            pass\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(TimeoutError, match="execution limit"):
+        run_backtest_directory(run_dir, timeout=0.5)
