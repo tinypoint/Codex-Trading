@@ -14,6 +14,7 @@ from codex_trading.backtest.metrics import (
     calc_trade_turnover_series,
 )
 from codex_trading.backtest.models import EquitySnapshot, Position, TradeRecord
+from codex_trading.backtest.run_card import write_run_card
 from codex_trading.backtest.validation import run_validation
 
 _OPTIMIZERS = {
@@ -452,6 +453,14 @@ class BaseEngine(ABC):
             targets,
             metrics,
             validation,
+        )
+        write_run_card(
+            run_dir,
+            config,
+            metrics,
+            data_sources=[str(getattr(loader, "name", config.get("source", "")))],
+            strategy_path=run_dir / "code" / "signal_engine.py",
+            warnings=config.get("content_filter_warnings") or None,
         )
         return metrics
 
