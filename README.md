@@ -17,3 +17,15 @@ uv run ruff check .
 
 See `docs/TECHNICAL_PLAN.md` and `MIGRATION.md`.
 
+## Codex MCP
+
+Copy `.codex/config.toml.example` into your Codex configuration and replace
+the repository path, or run the server directly:
+
+```bash
+uv run codex-trading-mcp
+```
+
+The current surface contains market-data, journal/Shadow Account, and
+read-only broker queries. Run `uv run python scripts/verify_mcp.py` to inspect
+and safety-check the registered tool inventory.

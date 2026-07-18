@@ -35,7 +35,7 @@ must be separate, later changes.
 | 4 | Factors and Alpha Zoo | Complete |
 | 5 | Journal and Shadow Account | Complete |
 | 6 | Read-only trading connectors | Complete |
-| 7 | Trading MCP | Pending |
+| 7 | Trading MCP | Complete |
 | 8 | Skills and AGENTS.md | Pending |
 | 9 | Codex end-to-end acceptance | Pending |
 
@@ -104,3 +104,17 @@ frozen formulas remain mechanically comparable to the migration source.
 - Remote OAuth MCP profiles are inventory records only. They return
   `external_mcp_required` because Codex owns remote MCP transport/OAuth; this
   core does not recreate the legacy MCP proxy/session harness.
+
+## Phase 7 inventory
+
+- `codex-trading-mcp` runs a FastMCP stdio server and the repository ships a
+  Codex configuration example at `.codex/config.toml.example`.
+- The server exposes health, normalized market data, journal/Shadow Account,
+  and eight connector operations: inventory, local selection, check, account,
+  positions, open orders/executions, quote, and history.
+- Trading tool registration lives in a separate MCP domain module. Contract
+  tests verify required/default fields, structured errors, profile selection,
+  and that no submit/place/cancel/modify tool name is registered.
+- `scripts/verify_mcp.py` validates the complete 15-tool inventory and the
+  broker-write denylist without importing any agent/provider/session/channel
+  package.
