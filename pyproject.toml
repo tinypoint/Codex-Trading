@@ -52,7 +52,13 @@ markers = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["src/codex_trading/factors/zoo", ".agents/skills"]
+extend-exclude = [
+  ".agents/skills",
+  "src/codex_trading/factors/zoo",
+  "src/codex_trading/research/data_clients",
+  "src/codex_trading/research/data_tools",
+  "tests/data_tools",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

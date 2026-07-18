@@ -37,7 +37,7 @@ must be separate, later changes.
 | 6 | Read-only trading connectors | Complete |
 | 7 | Trading MCP | Complete |
 | 8 | Skills and AGENTS.md | Complete |
-| 9 | Codex end-to-end acceptance | Pending |
+| 9 | Codex end-to-end acceptance | Complete |
 
 ## Phase 3 compatibility notes
 
@@ -148,3 +148,26 @@ frozen formulas remain mechanically comparable to the migration source.
 - The concise root `AGENTS.md` owns research truthfulness, point-in-time and
   backtest controls, trading safety, Skill loading, capability mapping, and
   migration discipline without reintroducing an agent harness.
+
+## Phase 9 acceptance
+
+- Offline acceptance crosses the real FastMCP boundary for local SignalEngine
+  backtests in A-share (`600519.SH`), US (`AAPL.US`), and crypto (`BTC-USDT`)
+  scenarios. Each successful run emits metrics, equity, trades, and seeded
+  Monte Carlo validation artifacts; the invalid-run scenario names the missing
+  `signal_engine.py` contract instead of hiding the cause.
+- Representative Alpha101 bench execution and the complete journal → Shadow
+  profile → generated SignalEngine path run without network access. Read-only
+  connector inventory succeeds, every profile reports `readonly`, and an
+  unknown account profile returns an explicit structured error.
+- The original prompt-only four-layer post-backtest attribution policy is
+  preserved in Codex-native `AGENTS.md`: trade attribution, beta regression,
+  regime analysis, and Monte Carlo, with routing thresholds and explicit skip
+  reasons. It does not recreate the source ContextBuilder or agent loop.
+- `scripts/audit_release.py` statically rejects legacy agent/provider/session/
+  swarm imports or runtime packages, checks the exact 37-tool allowlist, denies
+  broker-write MCP names, confirms all 88 Skills, and verifies Codex policy and
+  MCP configuration entrypoints.
+- The Phase 9 acceptance suite contains nine deterministic tests under
+  `tests/acceptance/`; all external market and broker dependencies remain
+  outside the default offline gate.

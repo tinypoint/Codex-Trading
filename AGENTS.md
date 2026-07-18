@@ -38,6 +38,35 @@ reusable financial workflows.
 - Never claim success without reading the generated artifacts.
 - Never alter strategy logic merely to improve reported performance.
 
+After a successful backtest, classify it from the artifact metrics, evaluating
+these bands top-down: at-risk when Sharpe is at most 0.5 or maximum drawdown is
+at least 40%; sub-optimal when Sharpe is at most 1.0 or drawdown is at least
+20%; otherwise healthy. At-risk strategies use Layers 1 and 4, sub-optimal
+strategies use all four layers, and healthy strategies use Layers 1 and 2.
+Run all four when the user explicitly requests full attribution. A skipped
+layer must say which required artifact, history, or data source was missing.
+
+1. **Trade attribution.** Read `artifacts/trades.csv`; rank exit-row winners
+   and losers, test profitability without the top five winners, and break PnL
+   down by exit reason and holding-period bucket.
+2. **Beta regression.** For histories longer than 60 trading days, align
+   `artifacts/equity.csv` returns with CSI 300 (`000300.SH`) for A-shares, SPY
+   for US equities, or BTC (`BTC-USDT`) for crypto. Report annualized alpha,
+   beta, R-squared, and alpha t-statistic. Read the
+   `performance-attribution` Skill for deeper factor attribution.
+3. **Regime analysis.** For histories longer than one year with benchmark
+   data, read the `correlation-analysis` Skill and report trade count, win rate,
+   and PnL by bull, bear, high-volatility, and sideways regime. Flag when one
+   regime contributes over 60% of profit.
+4. **Monte Carlo.** Read the `monte_carlo` section of
+   `artifacts/validation.json`; report actual Sharpe and drawdown with their
+   p-values. State when performance is not distinguishable from shuffled trade
+   order at the 5% level.
+
+Do not invent a layer result. If a file, benchmark, or statistical result is
+unavailable, preserve the successful backtest result and state the layer's
+specific failure or skip reason.
+
 ## Trading safety
 
 - Research, local data processing, and backtesting do not authorize trading.
