@@ -26,6 +26,7 @@ the repository path, or run the server directly:
 uv run codex-trading-mcp
 ```
 
-The current surface contains market-data, journal/Shadow Account, and
+The 37-tool surface contains market data, backtest/factor/options/pattern
+research, flows/fundamentals/news/discovery, journal/Shadow Account, and
 read-only broker queries. Run `uv run python scripts/verify_mcp.py` to inspect
 and safety-check the registered tool inventory.

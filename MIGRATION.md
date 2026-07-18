@@ -35,7 +35,7 @@ must be separate, later changes.
 | 4 | Factors and Alpha Zoo | Complete |
 | 5 | Journal and Shadow Account | Complete |
 | 6 | Read-only trading connectors | Complete |
-| 7 | Trading MCP | In progress |
+| 7 | Trading MCP | Complete |
 | 8 | Skills and AGENTS.md | Pending |
 | 9 | Codex end-to-end acceptance | Pending |
 
@@ -105,7 +105,7 @@ frozen formulas remain mechanically comparable to the migration source.
   `external_mcp_required` because Codex owns remote MCP transport/OAuth; this
   core does not recreate the legacy MCP proxy/session harness.
 
-## Phase 7 partial inventory
+## Phase 7 inventory
 
 - `codex-trading-mcp` runs a FastMCP stdio server and the repository ships a
   Codex configuration example at `.codex/config.toml.example`.
@@ -119,7 +119,12 @@ frozen formulas remain mechanically comparable to the migration source.
   recognition are registered as real domain implementations. The backtest keeps
   the isolated worker boundary and factor/pattern tools emit or consume concrete
   artifacts rather than placeholder responses.
-- `scripts/verify_mcp.py` currently validates the 19-tool partial inventory and the
+- The read-only data surface additionally preserves fund flow, dragon-tiger,
+  northbound flow, margin, block trades, shareholder count, lockup expiry,
+  sectors, research reports, news, SEC filings, financial statements, options
+  chains, stock profiles, market screening, symbol search, FRED, and iWenCai.
+  Their provider clients and 175 offline characterization tests were migrated;
+  FRED and iWenCai fail closed with their required environment variable named.
+- `scripts/verify_mcp.py` validates the complete 37-tool inventory and the
   broker-write denylist without importing any agent/provider/session/channel
-  package. The broader reviewed domain-tool allowlist remains to be migrated;
-  Phase 7 is not complete until that contract is covered.
+  package.

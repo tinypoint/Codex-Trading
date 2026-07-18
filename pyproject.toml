@@ -73,3 +73,12 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 "src/codex_trading/trading/connectors/**/*.py" = ["E501", "F811", "SIM105"]
 "src/codex_trading/trading/profiles.py" = ["SIM105"]
 "src/codex_trading/trading/tap_forward.py" = ["E501"]
+# Data-provider modules and their characterization tests are mechanical ports
+# from the frozen baseline. Preserve their source shape for parity review.
+"src/codex_trading/research/data_clients/**/*.py" = [
+  "B905", "E501", "F401", "I001", "SIM108", "UP006", "UP017", "UP035", "UP045",
+]
+"src/codex_trading/research/data_tools/**/*.py" = [
+  "B905", "E501", "F401", "I001", "SIM108", "UP006", "UP017", "UP035", "UP045",
+]
+"tests/data_tools/**/*.py" = ["E501", "F401", "I001", "UP006", "UP035"]
