@@ -31,10 +31,32 @@ must be separate, later changes.
 | 0 | Repository, governance, packaging, CI | Complete |
 | 1 | Artifact and config contracts | Complete |
 | 2 | Market data | Complete |
-| 3 | Backtest | In progress (local US/HK executable slice complete) |
+| 3 | Backtest | Complete |
 | 4 | Factors and Alpha Zoo | In progress (operator surface complete) |
 | 5 | Journal and Shadow Account | Pending |
 | 6 | Read-only trading connectors | Pending |
 | 7 | Trading MCP | Pending |
 | 8 | Skills and AGENTS.md | Pending |
 | 9 | Codex end-to-end acceptance | Pending |
+
+## Phase 3 compatibility notes
+
+- Daily engines cover A-share, US/HK equity, crypto perpetuals, representative
+  China/global futures contracts, and mixed-market routing with shared capital.
+- Crypto funding and maintenance-margin liquidation follow the baseline's
+  simplified model. They are research simulations, not exchange risk engines.
+- Options preserve the Black-Scholes/Greeks, instruction-list, expiry,
+  mark-to-market, and artifact contracts. American early exercise and IV-smile
+  parameters remain compatibility gaps; configs using those parameters run as
+  European/flat-IV simulations and must not be described as exact exchange
+  replication.
+- The five optimizer names and causal rolling contract are preserved. The
+  default installation uses deterministic NumPy solvers; therefore
+  mean-variance, risk-parity, max-diversification, and turnover-aware weights
+  can differ numerically from the baseline's optional SciPy SLSQP solutions.
+- Generated SignalEngine code runs in a child process with an import allowlist,
+  scrubbed environment, timeout, file-size/open-file/CPU limits, and no inherited
+  descriptors. This is defense in depth for generated research code, not a
+  hostile-code OS sandbox: pandas/NumPy APIs can still access host-readable
+  paths. Deployments accepting untrusted users must add a container or VM
+  boundary.
