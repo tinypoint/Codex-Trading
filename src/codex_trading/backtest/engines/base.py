@@ -16,6 +16,35 @@ from codex_trading.backtest.metrics import (
 from codex_trading.backtest.models import EquitySnapshot, Position, TradeRecord
 from codex_trading.backtest.validation import run_validation
 
+_OPTIMIZERS = {
+    "equal_volatility": "codex_trading.backtest.optimizers.equal_volatility",
+    "risk_parity": "codex_trading.backtest.optimizers.risk_parity",
+    "mean_variance": "codex_trading.backtest.optimizers.mean_variance",
+    "max_diversification": "codex_trading.backtest.optimizers.max_diversification",
+    "turnover_aware": "codex_trading.backtest.optimizers.turnover_aware",
+}
+
+
+def apply_optimizer(
+    config: dict[str, Any],
+    returns: pd.DataFrame,
+    targets: pd.DataFrame,
+    dates: pd.DatetimeIndex,
+) -> pd.DataFrame:
+    name = config.get("optimizer")
+    if not name:
+        return targets
+    module_name = _OPTIMIZERS.get(str(name))
+    if module_name is None:
+        raise ValueError(f"unknown optimizer: {name}")
+    import importlib
+
+    module = importlib.import_module(module_name)
+    params = config.get("optimizer_params") or {}
+    if not isinstance(params, dict):
+        raise TypeError("optimizer_params must be an object")
+    return module.optimize(returns, targets, dates, **params)
+
 
 def _market(code: str) -> str:
     if code.endswith((".US", ".HK", ".NS", ".BO")):
@@ -392,6 +421,7 @@ class BaseEngine(ABC):
             valid_codes,
         )
         valid_codes = [code for code in valid_codes if code in targets.columns]
+        targets = apply_optimizer(config, returns, targets, dates)
         self.execute(dates, data_map, close, targets, valid_codes)
         equity = pd.Series(
             [snapshot.equity for snapshot in self.equity_snapshots],
