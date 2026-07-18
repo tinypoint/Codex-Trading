@@ -10,11 +10,23 @@ This subpackage adapts the Alpha158 feature catalogue from:
     License:       Apache License, Version 2.0
     Copyright:     (c) Microsoft Corporation. All rights reserved.
 
-The upstream microsoft/qlib repository did not ship a root NOTICE file at the
-pinned commit. This file records that absence and provides a stable downstream
-attribution surface. Implementations are rewritten on top of Codex-Trading
-factor operators; per-file headers must cite the upstream commit and path.
+Per Apache-2.0 §4(d): the upstream microsoft/qlib repository does not ship
+a NOTICE file at its repository root (verified against the pinned commit
+above via `gh api repos/microsoft/qlib/contents`). There are therefore no
+upstream NOTICE attribution lines to reproduce here. This file exists to
+record that absence explicitly and to provide a stable attribution surface
+for downstream consumers per §4(d) ("If the Work includes a 'NOTICE' text
+file as part of its distribution …"). The Work as redistributed by us does
+not include such a file from the upstream; only the upstream LICENSE
+applies, copies of which are referenced from LICENSE.md.
 
-Migrated and modified from the Vibe-Trading qlib158 attribution surface at
-commit 67a393e4574865e8ab9b1b3f9a9fd1d7ab337343.
+Modifications by Codex-Trading
+------------------------------
 
+The Python implementations in this directory are re-written from scratch on
+top of `codex_trading.factors.base` operators; no source code is copied from qlib.
+Per-file headers cite the upstream commit and path. See `LICENSE.md` for
+full attribution scope and the list of intentionally skipped fields.
+
+Migrated and modified from Vibe-Trading commit
+67a393e4574865e8ab9b1b3f9a9fd1d7ab337343.
