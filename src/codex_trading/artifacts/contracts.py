@@ -110,6 +110,11 @@ class ArtifactLayout:
         return target
 
     def ensure(self) -> None:
-        for directory in (self.run_dir, self.code_dir, self.artifacts_dir, self.reports_dir, self.logs_dir):
+        for directory in (
+            self.run_dir,
+            self.code_dir,
+            self.artifacts_dir,
+            self.reports_dir,
+            self.logs_dir,
+        ):
             directory.mkdir(parents=True, exist_ok=True)
-

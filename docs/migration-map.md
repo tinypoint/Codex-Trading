@@ -17,3 +17,7 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/src/core/runner.py::_ARTIFACTS_SPEC` | `src/codex_trading/artifacts/contracts.py` | COPY/ADAPT | `tests/contract/test_artifacts.py` | Extracted from agent runner; columns and paths unchanged | MIT |
 | `agent/backtest/validation.py::write_validation_json` | `src/codex_trading/artifacts/json_io.py` | COPY/ADAPT | `tests/contract/test_json.py` | Generalized name; strict JSON behavior preserved | MIT |
 | baseline `config.json` contract | `src/codex_trading/contracts/config.py` | CHARACTERIZE | `tests/contract/test_config.py` | Permissive Pydantic v2 model retains extra fields | MIT |
+| `agent/src/market_data.py` | `src/codex_trading/market_data/service.py` | COPY/ADAPT | `tests/parity/test_market_data.py` | Package import only | MIT |
+| `agent/backtest/loaders/base.py` (protocol/validation boundary) | `src/codex_trading/market_data/loaders/base.py` | ADAPT | local loader tests | Cache/retry implementation remains a later slice | MIT |
+| `agent/backtest/loaders/registry.py` | `src/codex_trading/market_data/loaders/registry.py` | COPY/ADAPT | `tests/contract/test_loader_registry.py` | Registry currently imports only migrated loaders | MIT |
+| `agent/backtest/loaders/local_loader.py` | `src/codex_trading/market_data/loaders/local.py` | COPY/ADAPT | `tests/parity/test_local_loader.py` | Config home renamed to `.codex-trading`; algorithm preserved | MIT |

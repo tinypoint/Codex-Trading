@@ -27,4 +27,3 @@ def write_strict_json(path: Path, value: Any) -> Any:
         encoding="utf-8",
     )
     return safe
-
