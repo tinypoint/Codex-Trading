@@ -30,3 +30,7 @@ The 37-tool surface contains market data, backtest/factor/options/pattern
 research, flows/fundamentals/news/discovery, journal/Shadow Account, and
 read-only broker queries. Run `uv run python scripts/verify_mcp.py` to inspect
 and safety-check the registered tool inventory.
+
+The repository also includes 88 Codex Skills under `.agents/skills`. Validate
+their frontmatter, size, capability references, and legacy-runtime denylist
+with `uv run python scripts/validate_skills.py`.

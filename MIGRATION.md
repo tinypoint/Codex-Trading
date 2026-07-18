@@ -36,7 +36,7 @@ must be separate, later changes.
 | 5 | Journal and Shadow Account | Complete |
 | 6 | Read-only trading connectors | Complete |
 | 7 | Trading MCP | Complete |
-| 8 | Skills and AGENTS.md | Pending |
+| 8 | Skills and AGENTS.md | Complete |
 | 9 | Codex end-to-end acceptance | Pending |
 
 ## Phase 3 compatibility notes
@@ -128,3 +128,23 @@ frozen formulas remain mechanically comparable to the migration source.
 - `scripts/verify_mcp.py` validates the complete 37-tool inventory and the
   broker-write denylist without importing any agent/provider/session/channel
   package.
+
+## Phase 8 inventory
+
+- All 88 bundled finance Skills live under `.agents/skills/`. Their frontmatter
+  is normalized to Codex's `name`/`description` contract; four SKILL files over
+  32 KiB use a concise entrypoint plus `references/full-guide.md` so no trigger
+  document crosses the context boundary.
+- Legacy Skill loading, file/web/shell wrappers, provider/session paths, swarm,
+  and unsupported research-tool references were translated to the reviewed
+  37-tool MCP surface or explicitly named Codex built-in capabilities. QVeris
+  and scheduled SDM runtime behavior are retained as incompatibility records,
+  not pretend integrations.
+- `scripts/validate_skills.py` enforces the 88-skill inventory, exact
+  frontmatter, names/descriptions, 32 KiB limit, forbidden legacy references,
+  local entrypoint links, and the shared MCP allowlist. All 88 Skills also pass
+  the official `skill-creator` `quick_validate.py`; bundled Python scripts pass
+  bytecode compilation.
+- The concise root `AGENTS.md` owns research truthfulness, point-in-time and
+  backtest controls, trading safety, Skill loading, capability mapping, and
+  migration discipline without reintroducing an agent harness.

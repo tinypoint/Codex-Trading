@@ -14,7 +14,21 @@ reusable financial workflows.
 - Report material risks and negative evidence, not only favorable results.
 - Reply in the language used by the user.
 - Prefer repository Skills for specialized financial workflows.
+- When a Skill is named or clearly matches the request, read its `SKILL.md`
+  completely and load only the directly relevant files under `references/`,
+  `scripts/`, or `assets/`.
 - Prefer existing trading-core functions over ad-hoc reimplementations.
+
+## Capability mapping
+
+- Names in the reviewed MCP allowlist refer to `codex-trading-mcp` tools.
+- Web search and opening URLs refer to Codex built-in web capabilities, not MCP.
+- Reading, editing, writing, and searching local files refer to Codex built-in
+  workspace capabilities, not MCP.
+- Shell commands refer to Codex's built-in terminal and remain subject to the
+  workspace approval policy.
+- Do not look for `load_skill`, legacy file/web/shell tools, an agent registry,
+  sessions, providers, or swarm runtime. Codex owns those responsibilities.
 
 ## Backtesting
 
@@ -41,4 +55,3 @@ reusable financial workflows.
 - Record every migrated slice in `docs/migration-map.md`.
 - Do not add an agent loop, provider abstraction, LangChain, or LangGraph.
 - Run relevant unit, contract, parity, and offline integration tests.
-
