@@ -23,3 +23,4 @@ All source paths are relative to the Vibe-Trading baseline commit
 | `agent/backtest/loaders/local_loader.py` | `src/codex_trading/market_data/loaders/local.py` | COPY/ADAPT | `tests/parity/test_local_loader.py` | Config home renamed to `.codex-trading`; algorithm preserved | MIT |
 | `agent/backtest/models.py` | `src/codex_trading/backtest/models.py` | COPY | metrics parity tests | Dataclass fields unchanged | MIT |
 | `agent/backtest/metrics.py` | `src/codex_trading/backtest/metrics.py` | COPY/ADAPT | `tests/parity/test_backtest_metrics.py` | Imports and typing modernized; formulas unchanged | MIT |
+| `agent/mcp_server.py::get_market_data` | `src/codex_trading/mcp/server.py::get_market_data` | COPY/ADAPT | `tests/contract/test_mcp_market_data.py` | Tool name, parameters, defaults, and string JSON return preserved | MIT |
