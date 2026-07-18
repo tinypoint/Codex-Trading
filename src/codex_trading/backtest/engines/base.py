@@ -443,7 +443,14 @@ class BaseEngine(ABC):
         )
         metrics["by_symbol"] = by_symbol_stats(self.trades)
         metrics["by_exit_reason"] = by_exit_reason_stats(self.trades)
-        validation = run_validation(config, equity, seed=int(config.get("seed", 0)))
+        validation = run_validation(
+            config,
+            equity,
+            self.trades,
+            self.initial_capital,
+            bars_per_year=bars_per_year,
+            seed=int(config.get("seed", 42)),
+        )
         self.write_artifacts(
             run_dir,
             data_map,

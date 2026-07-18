@@ -4,14 +4,22 @@ from codex_trading.backtest.validation import run_validation
 
 
 def test_validation_is_seeded_and_structured():
-    equity = pd.Series([100, 101, 100, 103, 104], dtype=float)
+    equity = pd.Series([100, 101, 100, 103, 104, 106], dtype=float)
     config = {
-        "validation": {"monte_carlo": {"n_simulations": 20}, "bootstrap": {"n_bootstrap": 20}}
+        "validation": {
+            "monte_carlo": {"n_simulations": 20},
+            "bootstrap": {"n_bootstrap": 20},
+            "walk_forward": {"n_windows": 3},
+        }
     }
-    assert run_validation(config, equity, seed=7) == run_validation(config, equity, seed=7)
-    result = run_validation(config, equity, seed=7)
+    trades = [{"pnl": value, "entry_time": pd.Timestamp("2024-01-01")} for value in (1, -2, 3)]
+    assert run_validation(config, equity, trades, seed=7) == run_validation(
+        config, equity, trades, seed=7
+    )
+    result = run_validation(config, equity, trades, seed=7)
     assert result["monte_carlo"]["n_simulations"] == 20
     assert result["bootstrap"]["n_bootstrap"] == 20
+    assert result["walk_forward"]["n_windows"] == 3
 
 
 def test_backtest_writes_validation_artifact(tmp_path):
