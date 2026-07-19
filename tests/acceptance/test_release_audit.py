@@ -13,10 +13,13 @@ def test_release_audit_proves_codex_native_boundary() -> None:
     assert set(report["checks"]) == {
         "broker_writes",
         "codex_policy",
+        "frontend_harness",
         "mcp_inventory",
         "runtime_imports",
         "runtime_layout",
         "skills",
+        "trading_http_writes",
+        "tracked_secrets",
     }
 
 

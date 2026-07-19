@@ -16,7 +16,8 @@ data, strategy-generation contracts, backtesting, factor research, options
 analysis, trade-journal analysis, Shadow Account, portfolio/risk analysis,
 read-only broker connections, reusable Skills, and structured MCP tools.
 
-The first client is Codex CLI:
+The first client is Codex CLI; the subsequent compatibility phase adds a
+migrated Web research client through the official Codex app-server:
 
 ```text
 Codex CLI
@@ -37,7 +38,7 @@ Codex CLI
 
 - A custom agent loop, provider abstraction, or alternate model provider.
 - LangChain or LangGraph compatibility.
-- Web UI, FastAPI, Codex App Server, or a custom session service.
+- A custom session service or a replacement for the Codex app-server.
 - IM channels, custom persistent memory, or a scheduling platform.
 - Autonomous live execution or any order write operation.
 - Replacing the baseline backtester with NautilusTrader.
@@ -69,7 +70,7 @@ tool counts, current time, and session memory do not belong in `AGENTS.md`.
 - pytest, Ruff, and later a type checker.
 - Optional provider packages grouped by extras.
 
-The first release deliberately has no server-side TypeScript component.
+The server remains Python-only; TypeScript is confined to the React client.
 
 ## 5. Repository shape
 
@@ -77,7 +78,8 @@ The first release deliberately has no server-side TypeScript component.
 Codex-Trading/
 ├── AGENTS.md
 ├── .agents/skills/
-├── .codex/config.toml.example
+├── .codex/config.toml
+├── frontend/                 # migrated React/Vite Web UI
 ├── src/codex_trading/
 │   ├── config/ and contracts/
 │   ├── artifacts/
@@ -90,6 +92,7 @@ Codex-Trading/
 │   ├── portfolio/ and risk/
 │   ├── trading/connectors/
 │   ├── mcp/
+│   ├── server/               # FastAPI + Codex app-server adapter
 │   └── cli/
 ├── presets/teams/
 ├── tests/{unit,contract,parity,integration,fixtures}/
@@ -122,14 +125,16 @@ session, memory, file/shell/web tools, TUI, and approval harness.
 ### DEFER
 
 Swarm execution, research goals, scheduling, autonomous live runner, broker
-write operations, API server, Web UI, App Server, SDK automation, and
-NautilusTrader.
+write operations, SDK automation, and NautilusTrader. The API server, Web UI,
+and official Codex app-server integration moved into the active implementation
+phase after the trading-domain migration completed.
 
 ### DROP
 
 LangChain/LangGraph compatibility, other model providers, simulated provider
-message classes, old message bus/SSE chat runtime, old frontend agent store,
-provider onboarding, and channel integrations.
+message classes, old message bus/SSE backend runtime, provider onboarding,
+and channel integrations. The frontend store remains temporarily as a view
+model behind the Codex event compatibility adapter.
 
 ## 7. MCP contract
 

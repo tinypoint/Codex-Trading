@@ -1,33 +1,96 @@
 # Codex-Trading
 
-Codex-Trading equips Codex CLI with financial research workflows and
-structured trading tools. It deliberately does not implement an agent loop.
+Codex-Trading is a local-first financial research workbench powered by the
+official Codex app-server. Codex owns threads, turns, tools, approvals, and the
+agent loop; this repository supplies the trading MCP, Skills, persisted
+backtests, a thin Python HTTP/SSE adapter, and a browser UI.
 
-The initial release focuses on high-fidelity migration of Vibe-Trading's
-trading-domain behavior. Web UI, App Server, autonomous trading, and a
-NautilusTrader replacement are deferred.
+Broker integrations are read-only in this release.
 
-## Development
+## Quick start
+
+Prerequisites: Python 3.12+, `uv`, Node.js 22+, and an installed Codex CLI.
 
 ```bash
-uv sync --extra dev
-uv run pytest -m "not integration"
-uv run ruff check .
+make setup
+CODEX_HOME="$PWD/.codex" codex login
+make run
 ```
 
-See `docs/TECHNICAL_PLAN.md` and `MIGRATION.md`.
+Open <http://127.0.0.1:8899>. Both the server and MCP subprocess use only the
+repository-local `.codex` directory. Credentials, history, SQLite state, and
+other runtime files are ignored; only `.codex/config.toml` belongs in source
+control.
+
+For a backend plus Vite development session:
+
+```bash
+make dev
+```
+
+The first release accepts loopback hosts only. It intentionally has no remote
+HTTP authentication mode.
+
+## Verify and package
+
+```bash
+make check       # Python, browser unit/build, audit, and fake app-server E2E
+make package     # wheel/sdist plus isolated wheel install + SPA smoke
+CODEX_HOME="$PWD/.codex" uv run python scripts/smoke_codex.py
+```
+
+The Playwright test uses a deterministic JSONL app-server fixture and never
+calls a model. `smoke_codex.py` uses the real project-local Codex login when
+available and otherwise prints the exact manual prerequisite.
+
+See `docs/TECHNICAL_PLAN.md` and `MIGRATION.md` for architecture and provenance.
 
 ## Codex MCP
 
-Copy `.codex/config.toml.example` into your Codex configuration and replace
-the repository path, or run the server directly:
+The chat surface follows the app-server lifecycle directly: a new message
+starts a Codex turn, messages submitted while it is running steer that turn,
+and Stop interrupts it. Command and file-change approvals are rendered as
+sanitized, expiring cards and are restored after an SSE reconnect; unknown or
+disconnected approval requests fail closed.
+
+Backtest reports are read from `runs/` by default. Override that location with
+`CODEX_TRADING_RUNS_DIR=/absolute/path` when the MCP process and HTTP server
+share a different artifact root. The report API exposes:
+
+- `GET /runs?limit=100`
+- `GET /runs/{run_id}` with optional `chart_payload=summary` or
+  `chart_symbol=...`
+- `GET /runs/{run_id}/code`
+- `GET /runs/{run_id}/pine`
+
+The Web UI also exposes correlation research, Alpha Zoo list/detail and
+bounded bench/compare jobs, and a read-only trading connector workbench. The
+workbench can inspect connection status, account, positions, open orders and
+executions, quotes, and history. It has no order submission/cancellation,
+authorization, mandate, halt, or runner-control route. Settings is likewise a
+read-only Codex/MCP/data-source status page; environment entries are booleans
+and credential values never cross the API boundary.
+
+Alpha job cancellation is cooperative. The UI receives a terminal state
+immediately, but a market-data loader already executing in a Python thread
+cannot be hard-killed; it continues to occupy its concurrency slot until it
+returns. Server shutdown drains these workers only for a bounded interval and
+then remains fail-closed while any underlying thread finishes.
+
+Artifact reads are bounded and confined to a single direct child of the runs
+root; path-shaped IDs and symlink escapes are rejected. A chat completion is
+linked to a report only when the same Codex turn completed an exact successful
+`backtest` MCP call and its returned `run_dir` is proven under that root. The
+server never guesses the newest run directory.
+
+The MCP server can also be run directly:
 
 ```bash
 uv run codex-trading-mcp
 ```
 
 The 37-tool surface contains market data, backtest/factor/options/pattern
-research, flows/fundamentals/news/discovery, journal/Shadow Account, and
+research, flows/fundamentals/news/discovery, journal/counterfactual analysis, and
 read-only broker queries. Run `uv run python scripts/verify_mcp.py` to inspect
 and safety-check the registered tool inventory.
 
@@ -46,6 +109,7 @@ uv run python scripts/audit_release.py
 ```
 
 The acceptance suite covers A-share, US, and crypto SignalEngine backtests,
-artifact and Monte Carlo output, Alpha Zoo bench, journal/Shadow codegen, and
+artifact and Monte Carlo output, Alpha Zoo bench, journal analysis, and
 read-only account queries. The audit verifies that no legacy agent loop,
-provider/session/swarm runtime, or broker-write MCP tool entered the package.
+provider/session/swarm runtime, broker-write MCP tool, or broker-write HTTP
+route entered the package.

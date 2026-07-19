@@ -1,0 +1,30 @@
+{
+  "captured_with": "codex-cli 0.144.5 generate-json-schema",
+  "server_requests": {
+    "item/commandExecution/requestApproval": {
+      "required_params": ["itemId", "startedAtMs", "threadId", "turnId"],
+      "decisions": ["accept", "acceptForSession", "decline", "cancel"]
+    },
+    "item/fileChange/requestApproval": {
+      "required_params": ["itemId", "startedAtMs", "threadId", "turnId"],
+      "decisions": ["accept", "acceptForSession", "decline", "cancel"]
+    },
+    "execCommandApproval": {
+      "required_params": ["callId", "command", "conversationId", "cwd", "parsedCmd"],
+      "decisions": ["approved", "approved_for_session", "denied", "timed_out", "abort"]
+    },
+    "applyPatchApproval": {
+      "required_params": ["callId", "conversationId", "fileChanges"],
+      "decisions": ["approved", "approved_for_session", "denied", "timed_out", "abort"]
+    }
+  },
+  "turn_steer_required": ["expectedTurnId", "input", "threadId"],
+  "tool_notifications": [
+    "item/started",
+    "item/completed",
+    "item/mcpToolCall/progress",
+    "item/commandExecution/outputDelta",
+    "item/fileChange/outputDelta",
+    "item/fileChange/patchUpdated"
+  ]
+}

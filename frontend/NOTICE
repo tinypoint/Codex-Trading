@@ -1,0 +1,9 @@
+Codex-Trading Web UI
+Copyright 2026 Codex-Trading contributors.
+
+This directory contains migrated and modified portions of the Vibe-Trading
+Web UI:
+Copyright 2026 HKUDS contributors.
+Source: https://github.com/HKUDS/Vibe-Trading
+Migration baseline: 67a393e4574865e8ab9b1b3f9a9fd1d7ab337343
+License: MIT; see the repository root LICENSE and NOTICE files.

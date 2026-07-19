@@ -7,7 +7,7 @@ from typing import Any
 
 REQUIRED_ARTIFACTS = frozenset({"equity", "metrics", "trades"})
 
-# Compatibility contract migrated from Vibe-Trading src/core/runner.py at the
+# Compatibility contract retained from the migration baseline at the
 # frozen baseline. Do not alter columns during parity migration.
 ARTIFACTS_SPEC: dict[str, Any] = {
     "defaults": {"required": ["equity", "metrics", "trades"]},

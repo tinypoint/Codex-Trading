@@ -7,8 +7,6 @@ from typing import Any
 from codex_trading.trading.profiles import profile_by_id
 from codex_trading.trading.types import TradingProfile
 
-RUNNER_CAPABILITY = "runner.manage.requires_mandate"
-
 #: Direct-SDK connectors (``broker_sdk`` transport) → their connector module.
 #: Each module exposes a uniform read interface (``build_config``, ``check_status``,
 #: ``get_account_snapshot``, ``get_positions``, ``get_open_orders``, ``get_quote``,

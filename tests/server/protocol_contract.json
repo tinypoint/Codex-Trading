@@ -1,0 +1,33 @@
+{
+  "client_methods": [
+    "account/read",
+    "initialize",
+    "mcpServerStatus/list",
+    "thread/archive",
+    "thread/list",
+    "thread/name/set",
+    "thread/read",
+    "thread/resume",
+    "thread/start",
+    "turn/interrupt",
+    "turn/start",
+    "turn/steer"
+  ],
+  "server_approval_methods": [
+    "applyPatchApproval",
+    "execCommandApproval",
+    "item/commandExecution/requestApproval",
+    "item/fileChange/requestApproval"
+  ],
+  "approval_decisions": ["accept", "decline"],
+  "notifications": [
+    "item/agentMessage/delta",
+    "item/completed",
+    "item/mcpToolCall/progress",
+    "item/reasoning/summaryTextDelta",
+    "item/reasoning/textDelta",
+    "item/started",
+    "turn/completed",
+    "turn/started"
+  ]
+}

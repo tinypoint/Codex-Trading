@@ -21,7 +21,7 @@ must be separate, later changes.
 | Skills | Migrate to `.agents/skills/` and mechanically adapt |
 | Swarm | Defer runtime; retain useful preset YAML |
 | Trading connectors | Read-only in the initial release |
-| Web UI, App Server, FastAPI | Defer |
+| Web UI, App Server, FastAPI | Copy/adapt the research UI over the official Codex app-server; do not restore the Vibe harness |
 | NautilusTrader | Defer until parity migration is complete |
 
 ## Phase status
@@ -38,6 +38,32 @@ must be separate, later changes.
 | 7 | Trading MCP | Complete |
 | 8 | Skills and AGENTS.md | Complete |
 | 9 | Codex end-to-end acceptance | Complete |
+| 10 | FastAPI/app-server adapter and migrated research UI | Complete |
+
+## Phase 10 inventory
+
+- FastAPI is a thin HTTP/SSE adapter over the official Codex app-server. Codex
+  remains the sole owner of threads, turns, tools, approvals, and interruption.
+- The migrated Agent page consumes normalized Codex events; it does not revive
+  the legacy Vibe provider, session, context-builder, or agent-loop packages.
+- Reports, Run Detail, completion cards, charts, source views, and real Pine
+  artifacts use a bounded Runs API rooted at `CODEX_TRADING_RUNS_DIR` (default
+  `runs/`). Bare run IDs, resolved-path containment, and symlink rejection are
+  enforced on every artifact read.
+- The MCP `backtest` result contract contains `run_dir` rather than `run_id`.
+  The adapter derives an ID only after that returned directory is proven to be
+  an existing direct child of the configured runs root with persisted metrics,
+  and binds it to the exact Codex thread and turn. It never scans for the newest
+  directory or attributes payloads from other tools.
+- The browser bundle removes the former goal/swarm/provider/channel/upload and
+  runner-control surfaces. Agent is now a direct projection of Codex
+  thread/turn/SSE/tool/approval/run state; the retained research/report pages
+  call the bounded Python domain APIs.
+- The wheel embeds the production SPA. Playwright exercises the complete browser
+  workflow against a deterministic JSONL app-server, while a separate smoke
+  installs the wheel into an isolated environment and serves that embedded UI.
+- GitHub Actions runs Python tests and lint, browser unit/build/E2E, release
+  audit, package builds, and the isolated install smoke.
 
 ## Phase 3 compatibility notes
 
@@ -107,8 +133,8 @@ frozen formulas remain mechanically comparable to the migration source.
 
 ## Phase 7 inventory
 
-- `codex-trading-mcp` runs a FastMCP stdio server and the repository ships a
-  Codex configuration example at `.codex/config.toml.example`.
+- `codex-trading-mcp` runs a FastMCP stdio server and the repository ships its
+  project-local Codex configuration at `.codex/config.toml`.
 - The server exposes health, normalized market data, journal/Shadow Account,
   and eight connector operations: inventory, local selection, check, account,
   positions, open orders/executions, quote, and history.

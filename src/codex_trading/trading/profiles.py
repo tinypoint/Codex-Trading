@@ -49,7 +49,7 @@ def _readonly_profile(profile: TradingProfile) -> TradingProfile:
         capabilities=capabilities,
         readonly=True,
         config={**profile.config, "readonly": True},
-        notes=f"{profile.notes} Codex-Trading first release is read-only.".strip(),
+        notes="Read-only connector inventory; broker mutations are disabled.",
     )
 
 

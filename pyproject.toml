@@ -11,6 +11,7 @@ requires-python = ">=3.12"
 license = { file = "LICENSE" }
 authors = [{ name = "Codex-Trading Contributors" }]
 dependencies = [
+  "fastapi>=0.116,<1",
   "fastmcp>=2.12,<3",
   "jinja2>=3.1,<4",
   "numpy>=2.0,<3",
@@ -21,6 +22,7 @@ dependencies = [
   "requests>=2.32,<3",
   "scikit-learn>=1.5,<2",
   "typer>=0.15,<1",
+  "uvicorn>=0.35,<1",
   "xlrd>=2.0,<3",
 ]
 
@@ -31,7 +33,7 @@ crypto = ["ccxt>=4.4,<5"]
 ibkr = ["ib_async>=2.0,<3"]
 longbridge = ["longbridge>=0.2.5,<5"]
 reports = ["matplotlib>=3.9,<4", "weasyprint>=62,<70"]
-dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.11,<1"]
+dev = ["httpx>=0.28,<1", "pytest>=8.3,<9", "pytest-asyncio>=0.25,<2", "pytest-cov>=6,<7", "ruff>=0.11,<1"]
 
 [project.scripts]
 codex-trading = "codex_trading.cli.main:app"
@@ -39,6 +41,12 @@ codex-trading-mcp = "codex_trading.mcp.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/codex_trading"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"frontend/dist" = "codex_trading/webui"
+
+[tool.hatch.build.targets.sdist.force-include]
+"frontend/dist" = "frontend/dist"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
