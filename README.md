@@ -28,8 +28,17 @@ For a backend plus Vite development session:
 make dev
 ```
 
-The first release accepts loopback hosts only. It intentionally has no remote
-HTTP authentication mode.
+The default bind address remains loopback-only. To expose the server on every
+network interface (for example, on a trusted LAN), run:
+
+```bash
+CODEX_HOME="$PWD/.codex" uv run codex-trading serve --host 0.0.0.0 --port 8899
+```
+
+**Warning:** Codex-Trading has no HTTP authentication. A non-loopback bind
+exposes Codex, MCP tools, and approval controls to every client that can reach
+the server. Do not publish port 8899 to the internet; use a firewall, private
+network, or an authenticated reverse proxy.
 
 ## Verify and package
 

@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-import ipaddress
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import Response
@@ -69,20 +68,6 @@ def create_app(
     app.state.codex_client = CodexClient(codex)
     app.state.owns_codex = owns_codex
     app.state.alpha_jobs = AlphaJobManager()
-
-    @app.middleware("http")
-    async def require_loopback_client(request: Request, call_next: Any) -> Response:
-        client = request.client
-        try:
-            is_loopback = client is not None and ipaddress.ip_address(client.host).is_loopback
-        except ValueError:
-            is_loopback = False
-        if not is_loopback:
-            return JSONResponse(
-                status_code=403,
-                content={"detail": "remote HTTP access is disabled until authentication exists"},
-            )
-        return await call_next(request)
 
     app.include_router(health_router)
     app.include_router(alpha_router)

@@ -193,15 +193,15 @@ def test_session_api_recovers_unavailable_app_server_before_request(tmp_path: Pa
     assert codex.ensure_started_calls == 1
 
 
-def test_http_gateway_rejects_non_loopback_clients(tmp_path: Path) -> None:
+def test_http_gateway_accepts_non_loopback_clients(tmp_path: Path) -> None:
     codex = FakeCodex(tmp_path)
     with TestClient(
         create_app(settings=_settings(tmp_path), codex=codex),
         client=("203.0.113.10", 50000),
     ) as client:
         response = client.get("/health")
-    assert response.status_code == 403
-    assert "remote HTTP access is disabled" in response.json()["detail"]
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
 
 
 def test_approval_api_lists_pending_and_enforces_terminal_statuses(tmp_path: Path) -> None:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 from pathlib import Path
 
 import typer
@@ -19,6 +20,23 @@ def _is_loopback_host(host: str) -> bool:
         return False
 
 
+def _is_valid_bind_host(host: str) -> bool:
+    """Accept IP literals and syntactically valid DNS hostnames."""
+    if not host or host != host.strip() or len(host) > 253:
+        return False
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        labels = host.removesuffix(".").split(".")
+        return all(
+            label
+            and len(label) <= 63
+            and re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", label)
+            for label in labels
+        )
+
+
 @app.command()
 def version() -> None:
     """Print the installed package version."""
@@ -32,9 +50,9 @@ def serve(
     reload: bool = typer.Option(False, "--reload", help="Reload on Python source changes."),
 ) -> None:
     """Serve the Codex-backed API and the production Web UI."""
-    if not _is_loopback_host(host):
+    if not _is_valid_bind_host(host):
         raise typer.BadParameter(
-            "non-loopback binding is disabled until HTTP authentication is implemented",
+            "must be an IP address or a valid hostname",
             param_hint="--host",
         )
     from codex_trading.server.settings import ServerSettings
@@ -46,6 +64,15 @@ def serve(
             "(or `npm ci && npm run build` in frontend/) before serving. "
             f"Expected: {Path(frontend_dist) / 'index.html'}",
             param_hint="serve",
+        )
+    if not _is_loopback_host(host):
+        typer.secho(
+            "WARNING: Codex-Trading has no HTTP authentication. "
+            f"Binding to {host}:{port} exposes Codex, MCP tools, and approval controls "
+            "to every client that can reach this server.",
+            fg=typer.colors.YELLOW,
+            bold=True,
+            err=True,
         )
     import uvicorn
 
